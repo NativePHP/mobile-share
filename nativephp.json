@@ -29,5 +29,41 @@
             "pods": []
         }
     },
-    "events": []
+    "events": [],
+    "supernative": {
+        "label": "Share",
+        "description": "The phone's share sheet",
+        "provider": "Native\\Mobile\\Providers\\ShareServiceProvider",
+        "free": true,
+        "values": [],
+        "actions": [
+            {
+                "key": "share",
+                "label": "Share",
+                "group": "Share",
+                "params": [
+                    {
+                        "name": "text",
+                        "label": "What to share",
+                        "type": "text",
+                        "tokens": true
+                    },
+                    {
+                        "name": "url",
+                        "label": "Link",
+                        "type": "text",
+                        "tokens": true,
+                        "optional": true
+                    }
+                ],
+                "result": null,
+                "permission": null,
+                "run": "\\Native\\Mobile\\Facades\\Share::url('', $p['text'] ?? '', $p['url'] ?? '')"
+            }
+        ],
+        "permissions": {
+            "ios": {},
+            "android": []
+        }
+    }
 }
